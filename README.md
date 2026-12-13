@@ -134,6 +134,10 @@ python src/holosoma/holosoma/run_sim.py robot:g1-29dof
 
 For T1, use `robot:t1-23dof-waist-wrist`.
 
+> **Note.** For T1, MuJoCo uses Booster's official `t1_23dof.xml`, whose torque limits
+> (25 Nm on waist/hip roll/hip yaw) and armature differ from the training config (30 Nm,
+> armature 0.03). All T1 sim2sim results in the paper were obtained under this setup.
+
 The preset holds the robot on a virtual gantry, and it never releases itself. The viewer prints
 the keys: `8` lowers the robot, `7` raises it, `9` releases. Lower it until the feet reach the
 ground and take load, start **Terminal B**, and press `9` as the policy comes up; recording
